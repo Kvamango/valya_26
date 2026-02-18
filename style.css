@@ -1,0 +1,953 @@
+/* ===== Нормализация ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Iosevka', monospace;
+  background: #050507;
+  color: #9ef7c1;
+  line-height: 1.6;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+/* ===== Контейнер ===== */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===== Заголовки ===== */
+h1, h2 {
+  font-weight: 700;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1 {
+  font-size: 48px;
+  margin: 0 0 10px;
+  color: #9ef7c1;
+  text-shadow: 0 0 8px rgba(158, 247, 193, 0.3);
+}
+
+h2 {
+  margin: 60px auto 0;
+  font-size: 32px;
+  color: #f472ff;
+  text-shadow: 0 0 12px rgba(244, 114, 255, 0.6);
+}
+
+/* ===== Текст ===== */
+p {
+  max-width: 700px;
+  font-size: 18px;
+  margin: 0 auto 16px; /* ключ: центрирует параграфы */
+}
+
+h1 + p,
+h1 + p + p {
+  text-align: center;
+}
+
+/* ===== Разделители ===== */
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9ef7c1,
+    #f472ff,
+    transparent
+  );
+  margin: 60px 0;
+}
+
+/* ===== Списки ===== */
+ul {
+  padding-left: 20px;
+  margin: 16px 0 0;
+}
+
+li {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+/* ===== Кнопка (центр) ===== */
+button {
+  display: block;
+  margin: 30px auto 0;  /* центрирует кнопку */
+  background: transparent;
+  color: #9ef7c1;
+  border: 2px solid #9ef7c1;
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 12px rgba(158, 247, 193, 0.4);
+}
+
+button:hover {
+  background: #9ef7c1;
+  color: #050507;
+  box-shadow: 0 0 25px rgba(158, 247, 193, 0.9);
+  transform: translateY(-2px);
+}
+
+/* ===== Карточки ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;          /* чтоб не слипались */
+  margin-top: 30px;
+  padding: 6px 0;     /* чтобы поворот не выглядел как налезание */
+  justify-items: center;
+  align-items: stretch;
+}
+
+.card {
+  width: 100%;
+  max-width: 260px;
+  background: #0b0b10;
+  padding: 20px;
+  border-radius: 14px;
+  font-size: 18px;
+  border: 1px solid rgba(244, 114, 255, 0.4);
+  box-shadow:
+    0 0 15px rgba(244, 114, 255, 0.15),
+    inset 0 0 10px rgba(158, 247, 193, 0.05);
+  transform-origin: center;
+  transform: rotate(-1deg);
+}
+
+.card:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+/* ===== Финальный блок ===== */
+/* ===== BUG CARD TEXT ALIGNMENT CLEAN ===== */
+
+.bug-card {
+  text-align: left;
+}
+
+.bug-section strong {
+  display: block;
+  margin-left: 0;
+  margin-bottom: 6px;
+  text-align: left;
+}
+.bug-section {
+  padding-left: 6px;
+  border-left: 2px solid rgba(158, 247, 193, 0.15);
+}
+
+.bug-section.actual {
+  border-left-color: rgba(244, 114, 255, 0.5);
+}
+
+
+strong {
+  font-size: 18px;
+  color: #f472ff;
+}
+
+/* ===== Бьякуган ===== */
+#byakugan-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.byakugan-box {
+  background: #0b0b10;
+  border: 2px solid #f472ff;
+  padding: 40px;
+  text-align: center;
+  color: #9ef7c1;
+  box-shadow: 0 0 30px rgba(244, 114, 255, 0.6);
+  animation: zoomIn 0.4s ease-out;
+  max-width: 90vw;
+}
+
+.byakugan-box h1 {
+  color: #f472ff;
+  text-shadow: 0 0 15px rgba(244, 114, 255, 0.9);
+}
+
+.byakugan-box button {
+  margin-top: 20px;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+/* ===== КНОПКА ИСКУШЕНИЯ ===== */
+button {
+  display: block;
+  margin: 80px auto;
+  padding: 28px 64px;
+
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  color: #050507;
+  background: linear-gradient(135deg, #9ef7c1, #f472ff);
+  border: none;
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 20px rgba(158, 247, 193, 0.7),
+    0 0 40px rgba(244, 114, 255, 0.6);
+
+  animation:
+    pulseGlow 2s infinite ease-in-out,
+    shake 4s infinite ease-in-out;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.1) translateY(-4px);
+  box-shadow:
+    0 0 35px rgba(158, 247, 193, 1),
+    0 0 70px rgba(244, 114, 255, 0.9);
+}
+
+/* ===== Пульсация ===== */
+@keyframes pulseGlow {
+  0% {
+    box-shadow:
+      0 0 15px rgba(158, 247, 193, 0.6),
+      0 0 30px rgba(244, 114, 255, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 35px rgba(158, 247, 193, 1),
+      0 0 70px rgba(244, 114, 255, 0.9);
+  }
+  100% {
+    box-shadow:
+      0 0 15px rgba(158, 247, 193, 0.6),
+      0 0 30px rgba(244, 114, 255, 0.5);
+  }
+}
+
+/* ===== МИКРО-ТРЯСКА (не бесит) ===== */
+@keyframes shake {
+  0%, 96%, 100% {
+    transform: translateX(0);
+  }
+  97% {
+    transform: translateX(-2px);
+  }
+  98% {
+    transform: translateX(2px);
+  }
+  99% {
+    transform: translateX(-1px);
+  }
+}
+/* ===== HARD GLITCH (очень заметный) ===== */
+#glitch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.15) 0px,
+      rgba(255,255,255,0.15) 2px,
+      rgba(0,0,0,0) 6px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(158,247,193,0.18),
+      rgba(244,114,255,0.18)
+    );
+  mix-blend-mode: screen;
+}
+
+#glitch-overlay.is-on {
+  opacity: 1;
+  animation: glitchOverlay 850ms steps(2, end) both;
+}
+
+
+
+@keyframes glitchOverlay {
+  0%   { opacity: 0.0; transform: translate(0,0); filter: none; }
+  8%   { opacity: 1; transform: translate(-18px, 8px) skewX(14deg); filter: hue-rotate(55deg) contrast(2.3) saturate(2.6); }
+  16%  { opacity: 0.6; transform: translate(14px, -10px) skewX(-16deg); filter: hue-rotate(-35deg) contrast(2.6) saturate(3); }
+
+  28%  { opacity: 1; transform: translate(-10px, 12px) skewY(10deg); filter: contrast(2.2) saturate(2.4); }
+  40%  { opacity: 0.5; transform: translate(22px, -6px); filter: hue-rotate(25deg) contrast(2); }
+
+  55%  { opacity: 1; transform: translate(-16px, 4px) skewX(10deg); filter: hue-rotate(-45deg) contrast(2.4) saturate(2.7); }
+  70%  { opacity: 0.35; transform: translate(6px, 2px); filter: contrast(1.6) saturate(1.8); }
+
+  85%  { opacity: 0.6; transform: translate(-8px, -2px); filter: hue-rotate(12deg) contrast(1.7); }
+  100% { opacity: 0.0; transform: translate(0,0); filter: none; }
+}
+
+@keyframes screenGlitch {
+  0%   { transform: translate(0,0); filter: none; }
+  10%  { transform: translate(-7px, 4px) skewX(4deg); filter: hue-rotate(18deg) contrast(1.4); }
+  20%  { transform: translate(10px, -6px) skewX(-6deg); filter: hue-rotate(-22deg) contrast(1.7) saturate(1.6); }
+
+  35%  { transform: translate(-12px, 8px); filter: contrast(2) saturate(1.8); }
+  50%  { transform: translate(16px, -4px); filter: hue-rotate(35deg) contrast(1.6); }
+
+  65%  { transform: translate(-9px, 6px); filter: hue-rotate(-28deg) contrast(1.9) saturate(1.9); }
+  78%  { transform: translate(6px, -2px); filter: contrast(1.5); }
+
+  90%  { transform: translate(-4px, 2px); filter: contrast(1.2); }
+  100% { transform: translate(0,0); filter: none; }
+}
+
+
+/* Гличим ещё и сам контент (чтобы 100% было видно) */
+body.glitch {
+  animation: screenGlitch 850ms steps(2, end) both;
+}
+
+@keyframes glitchContent {
+  0%   { transform: translate(0,0); filter: none; }
+  20%  { transform: translate(6px,-3px); filter: hue-rotate(25deg) contrast(1.4); }
+  45%  { transform: translate(-8px,4px); filter: hue-rotate(-20deg) contrast(1.7); }
+  70%  { transform: translate(4px,2px); filter: contrast(1.5); }
+  100% { transform: translate(0,0); filter: none; }
+}
+
+/* На случай если у кого-то reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #glitch-overlay.is-on,
+ body.glitch {
+  animation: screenGlitch 850ms steps(2, end) both;
+}
+}
+/* ===== BUG TRACKER ===== */
+
+.bugs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+/* карточка бага */
+.bug-card {
+  background: #0b0b10;
+  border-radius: 14px;
+  padding: 22px;
+
+  border: 1px solid rgba(158, 247, 193, 0.25);
+  box-shadow:
+    0 0 25px rgba(0, 0, 0, 0.9),
+    inset 0 0 14px rgba(158, 247, 193, 0.03);
+
+  text-align: left;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border 0.25s ease;
+}
+
+/* hover */
+.bug-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 35px rgba(244, 114, 255, 0.35),
+    0 0 60px rgba(158, 247, 193, 0.25);
+  border: 1px solid rgba(244, 114, 255, 0.7);
+}
+
+/* шапка */
+.bug-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* заголовок бага */
+.bug-card h3 {
+  font-size: 18px;
+  margin: 6px 0 10px;
+  color: #9ef7c1;
+}
+
+/* meta */
+.bug-meta {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+/* секции */
+.bug-section {
+  margin-bottom: 14px;
+}
+
+/* подписи (Steps, Expected, Actual) */
+.bug-section strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #9ef7c1;
+  margin-bottom: 6px;
+}
+
+/* стрелочка */
+.bug-section strong::before {
+  content: "> ";
+  color: #f472ff;
+}
+
+/* списки */
+.bug-section ol {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.bug-section li {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #9ef7c1;
+}
+
+/* текст */
+.bug-section p {
+  font-size: 14px;
+  margin: 0;
+  color: #9ef7c1;
+}
+
+/* акцент для Actual result */
+.bug-section.actual p {
+  color: #f472ff;
+}
+
+/* цвета */
+.pink {
+  color: #f472ff;
+}
+
+.green {
+  color: #9ef7c1;
+
+}
+/* ===== BUG FIX: левое выравнивание текста ===== */
+
+.bug-card p,
+.bug-card ol {
+  max-width: none;      /* убираем ограничение ширины */
+  margin-left: 0;       /* отменяем auto */
+  margin-right: 0;
+}
+
+.bug-card {
+  text-align: left;
+}
+/* ===== HARD FIX FOR BUG TEXT ALIGNMENT ===== */
+
+.bug-card p,
+.bug-card ol {
+  max-width: 100% !important;
+  margin: 0 !important;
+  text-align: left;
+}
+
+.bug-card .bug-section {
+  text-align: left;
+}
+/* ===== BUG CARD HOVER ===== */
+
+.bug-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border 0.25s ease;
+}
+
+.bug-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 35px rgba(244, 114, 255, 0.35),
+    0 0 60px rgba(158, 247, 193, 0.25);
+  border: 1px solid rgba(244, 114, 255, 0.7);
+}
+/* ===== ACTUAL RESULT STYLE ===== */
+
+.bug-section.actual strong {
+  color: #f472ff;
+}
+
+.bug-section.actual p {
+  color: rgba(244, 114, 255, 0.85);
+}
+/* ===== FOOTER NOTE ===== */
+
+.footer-note {
+  text-align: center;
+  margin: 60px auto 0;
+}
+
+.footer-note p {
+  margin: 10px auto;
+  max-width: none;
+}
+
+.footer-note strong {
+  color: #f472ff;
+  font-size: 18px;
+}
+
+.footer-note em {
+  color: rgba(158, 247, 193, 0.85);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pixel-heart {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.pixel-heart img {
+  width: 48px;
+  image-rendering: pixelated;
+}
+.pixel-heart img {
+  width: 100px;
+  image-rendering: pixelated;
+  animation: heartBeat 1.6s infinite ease-in-out;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+.stack-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.pixel-husband {
+  margin-right: 80px; /* сдвигаем левее */
+  margin-top: -60px;  /* поднимаем ближе к заголовку */
+}
+
+.pixel-husband img {
+  width: 240px; /* было 160 — это ключевое */
+  image-rendering: pixelated;
+}
+h2 + .stack-container .pixel-husband {
+  transform: translateY(-20px);
+}
+.cta-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 80px auto;
+}
+.button-with-cat {
+  position: relative;   /* 🔑 основа магии */
+  display: inline-block;
+}
+.button-with-cat button {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.pixel-cat {
+  position: absolute;
+  bottom: 40%;          /* сидит НА кнопке */
+  left: 50%;
+  transform: translateX(-50%);
+
+  height: 240px;
+  width: auto;
+  image-rendering: pixelated;
+
+  pointer-events: none; /* чтобы кнопка нажималась */
+  z-index: 2;
+}
+.single-line-comment {
+  white-space: nowrap;
+}
+.single-line-comment {
+  display: flex;
+  justify-content: center;
+
+  margin: 20px auto 0;
+  font-size: 18px;
+  opacity: 0.8;
+
+  white-space: nowrap;
+}
+.hero{
+  --wife-w: 200px;              /* было много: из-за этого ломались строки */
+  display: grid;
+  grid-template-columns: var(--wife-w) 1fr var(--wife-w);
+  align-items: center;
+  column-gap: 16px;
+
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hero::after{
+  content: "";
+}
+
+.hero-text{
+  text-align: center;
+}
+
+/* ✅ заголовки в хиро — в одну строку */
+.hero-text h1{
+  white-space: nowrap;
+  font-size: clamp(28px, 4vw, 48px);  /* на узкой ширине уменьшается */
+}
+
+.pixel-wife{
+  width: var(--wife-w);
+  height: auto;
+  image-rendering: pixelated;
+  justify-self: end;
+}
+/* =========================
+   GeoModule / VisitedNodes.log
+   (добавь в самый низ style.css)
+   ========================= */
+
+.geo-module{
+  margin-top: 30px;
+  padding: 18px 16px;
+  background: #0b0b10;
+  border: 1px solid rgba(158, 247, 193, 0.20);
+  border-radius: 14px;
+  box-shadow:
+    0 0 25px rgba(0, 0, 0, 0.9),
+    inset 0 0 14px rgba(158, 247, 193, 0.03);
+}
+
+.geo-header .geo-title{
+  margin: 0;
+  max-width: none;       /* важно: иначе твой p max-width 700 ломает “терминал” */
+  font-size: 14px;
+  opacity: 0.9;
+  text-align: left;
+}
+
+.geo-log{
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* карточка-строка лога */
+.log-entry{
+  padding: 12px 12px;
+  border: 1px solid rgba(244, 114, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.02);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border 0.25s ease;
+}
+
+.log-entry:hover{
+  transform: translateY(-3px);
+  border-color: rgba(244, 114, 255, 0.55);
+  box-shadow:
+    0 0 20px rgba(244, 114, 255, 0.18),
+    0 0 34px rgba(158, 247, 193, 0.10);
+}
+
+/* 🔥 ВАЖНО: убираем “гигантскую кнопку” от глобального button{...} */
+.connect-toggle{
+  all: unset;                 /* полностью сбрасываем стили button */
+  display: block;
+  width: 100%;
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+
+  padding: 2px 0;
+}
+
+/* делаем фокус красивым */
+.connect-toggle:focus-visible{
+  outline: 2px solid rgba(158, 247, 193, 0.35);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+/* “каретка” как в терминале */
+.connect-toggle::before{
+  content: "> ";
+  color: rgba(158, 247, 193, 0.85);
+}
+
+/* когда открыто — меняем на v */
+.log-entry.is-open .connect-toggle::before{
+  content: "v ";
+  color: rgba(244, 114, 255, 0.85);
+}
+
+.connect-toggle .ts{
+  opacity: 0.85;
+}
+
+/* CONNECT / RECONNECT выделяем */
+.connect-toggle .action{
+  color: #9ef7c1;
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+/* hover подсветка, чтобы было понятно что кликабельно */
+.connect-toggle:hover .action{
+  color: #f472ff;
+  text-decoration-style: solid;
+  text-shadow: 0 0 12px rgba(244,114,255,0.35);
+}
+
+.connect-toggle .arrow{
+  opacity: 0.8;
+}
+
+.connect-toggle .node{
+  color: #9ef7c1;
+  font-weight: 600;
+}
+
+/* meta под строкой */
+.log-meta{
+  margin-top: 10px;
+  padding-left: 16px;
+  border-left: 2px solid rgba(158, 247, 193, 0.15);
+}
+
+.log-meta p{
+  max-width: none;   /* иначе ограничение 700px мешает “терминалу” */
+  margin: 3px 0;
+  font-size: 14px;
+  text-align: left;
+  color: rgba(158, 247, 193, 0.95);
+}
+
+.log-meta .note{
+  margin-top: 6px;
+  color: rgba(158, 247, 193, 0.85);
+}
+
+/* Snapshots */
+.snapshots{
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(244, 114, 255, 0.35);
+}
+
+.snap-title{
+  max-width: none;
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  text-align: left;
+  color: rgba(244, 114, 255, 0.95);
+}
+
+.snap-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.snap-grid img{
+  width: 100%;
+  aspect-ratio: 1 / 1;   /* 🔑 квадрат */
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(158, 247, 193, 0.18);
+  box-shadow:
+    0 0 18px rgba(0,0,0,0.75),
+    inset 0 0 10px rgba(158,247,193,0.06);
+  cursor: zoom-in;
+  transition: transform 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.snap-grid img:hover{
+  transform: scale(1.06);
+  border-color: rgba(244,114,255,0.55);
+  box-shadow:
+    0 0 28px rgba(244,114,255,0.25),
+    0 0 36px rgba(158,247,193,0.15);
+}
+
+
+/* мобилка */
+@media (max-width: 640px){
+  .snap-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .snap-grid img{ height: 120px; }
+}
+
+/* summary в конце */
+.geo-summary{
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(158, 247, 193, 0.15);
+}
+
+.geo-summary p{
+  max-width: none;
+  margin: 3px 0;
+  font-size: 14px;
+  text-align: left;
+  opacity: 0.95;
+}
+/* ===== FIX: убираем зелёный hover-фон у CONNECT ===== */
+
+.connect-toggle:hover,
+.connect-toggle:focus-visible {
+  background: transparent !important;
+}
+
+/* подсветка ТОЛЬКО текста, не всей строки */
+.connect-toggle:hover {
+  box-shadow: none !important;
+}
+
+/* hover-эффект остаётся только у слова CONNECT */
+.connect-toggle:hover .action {
+  background: none;
+  color: #f472ff;
+  text-shadow:
+    0 0 8px rgba(244,114,255,0.5),
+    0 0 16px rgba(158,247,193,0.35);
+}
+
+/* на всякий случай — убираем любые остаточные псевдо-фоны */
+.connect-toggle::selection {
+  background: transparent;
+}
+/* ===== FIX: глобальный button:hover не должен красить CONNECT-строки ===== */
+
+.connect-toggle,
+.connect-toggle:hover,
+.connect-toggle:active,
+.connect-toggle:focus-visible {
+  color: #9ef7c1 !important;       /* возвращаем зелёный текст */
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* если где-то цепляется фон/заливка */
+.connect-toggle:hover {
+  filter: none !important;
+}
+
+/* CONNECT/RECONNECT подсвечиваем отдельно */
+.connect-toggle:hover .action {
+  color: #f472ff !important;
+  text-shadow:
+    0 0 8px rgba(244,114,255,0.5),
+    0 0 16px rgba(158,247,193,0.35);
+}
+
+/* стрелка/таймстемп чуть приглушённо, но всегда видимы */
+.connect-toggle .ts { color: rgba(158,247,193,0.85); }
+.connect-toggle .arrow { color: rgba(158,247,193,0.80); }
+/* ===== FIX: CONNECT-строки не должны увеличиваться/трястись как CTA-кнопка ===== */
+
+.connect-toggle,
+.connect-toggle:hover,
+.connect-toggle:active,
+.connect-toggle:focus-visible {
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  letter-spacing: normal !important;
+  font-size: 16px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* чтобы при hover ничего не выезжало за рамки карточки */
+.log-entry {
+  overflow: hidden;
+}
+
+/* строка пусть переносится красиво, а не “выпрыгивает” */
+.connect-toggle {
+  white-space: normal;
+  word-break: break-word;
+}
+/* =========================
+   LIGHTBOX (открытие фото на весь экран)
+   вставь в самый низ style.css
+   ========================= */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 24px;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 92vh;
+  object-fit: contain;   /* фото целиком */
+  border-radius: 14px;
+  cursor: zoom-out;
+}
+.release-notes p{
+  margin: 0 0 14px;   /* отступы между абзацами */
+  line-height: 1.6;
+}
+.release-notes{
+  max-width: 700px;     /* подгони как нравится: 700–1000 */
+  margin: 0 auto;       /* центрирует БЛОК */
+  padding: 0 20px;      /* чтобы не липло к краям на мобиле */
+}
+
+.release-notes p{
+  margin: 0 0 14px;
+  line-height: 2;
+}
